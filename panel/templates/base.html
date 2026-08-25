@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} — گلخانه‌ی نمونه</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">گلخانه‌ی نمونه · <span>مشاور فروش</span></div>
+  <nav>
+    <a href="/"       class="{{ 'on' if active == 'chat'   }}">گفت‌وگو</a>
+    <a href="/panel"  class="{{ 'on' if active == 'panel'  }}">پنل موجودی</a>
+    <a href="/kb"     class="{{ 'on' if active == 'kb'     }}">دانش ثابت</a>
+    <a href="/log"    class="{{ 'on' if active == 'log'    }}">گزارش پاسخ‌ها</a>
+    <a href="/leads"  class="{{ 'on' if active == 'leads'  }}">درخواست‌ها</a>
+    <a href="/why"    class="{{ 'on' if active == 'why'    }}">چرا این معماری</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <div class="strip">
+    <span class="pill">دیتابیس <b>{{ backend_label }}</b></span>
+    <span class="pill">بازیابی <b>{{ retriever_name }}</b></span>
+    <span class="pill">لایه‌ی زبانی <b>{{ 'مدل زبانی' if has_key else 'قطعی (بدون کلید)' }}</b></span>
+    <span class="pill">آستانه‌ها <b>پاسخ {{ min_similarity }} ({{ retriever_name }}) · دروازه {{ gate_similarity }} ({{ gate_retriever_name }})</b></span>
+    {% if backend_warning %}<span class="pill warn">{{ backend_warning }}</span>{% endif %}
+  </div>
+  {% block body %}{% endblock %}
+</div></main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

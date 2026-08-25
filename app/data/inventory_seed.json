@@ -1,0 +1,21 @@
+{
+  "_comment": [
+    "Demo stock. This is the LIVE half — the half that must never be embedded.",
+    "Note مونسترا is 'تمام شده' and کالاتیا is 'رزرو': the routing tests rely on",
+    "a species that exists in the knowledge base but is not buyable, because",
+    "'we know about it but do not have it' is exactly the case a naive bot",
+    "answers by inventing availability."
+  ],
+  "plants": [
+    {"species": "سانسوریا",      "pot_size": "گلدان ۲۰", "height_cm": 55,  "count": 12, "price": 480000,  "status": "موجود",     "notes": "مقاوم، مناسب مبتدی"},
+    {"species": "پتوس",          "pot_size": "گلدان ۱۵", "height_cm": 35,  "count": 20, "price": 260000,  "status": "موجود",     "notes": "آویز، رشد سریع"},
+    {"species": "زامیفولیا",     "pot_size": "گلدان ۲۵", "height_cm": 65,  "count": 5,  "price": 1150000, "status": "موجود",     "notes": "برگ‌های براق"},
+    {"species": "اسپاتی‌فیلوم",  "pot_size": "گلدان ۲۰", "height_cm": 50,  "count": 8,  "price": 620000,  "status": "موجود",     "notes": "گل سفید"},
+    {"species": "کالاتیا",       "pot_size": "گلدان ۱۵", "height_cm": 40,  "count": 3,  "price": 540000,  "status": "رزرو",      "notes": "نیازمند رطوبت بالا"},
+    {"species": "نخل آرکا",      "pot_size": "گلدان ۳۰", "height_cm": 130, "count": 4,  "price": 2400000, "status": "موجود",     "notes": "امن برای حیوان خانگی"},
+    {"species": "گیاه عنکبوتی",  "pot_size": "گلدان ۱۵", "height_cm": 30,  "count": 15, "price": 220000,  "status": "موجود",     "notes": "امن برای گربه"},
+    {"species": "کاکتوس",        "pot_size": "گلدان ۱۰", "height_cm": 15,  "count": 30, "price": 150000,  "status": "موجود",     "notes": "مجموعه‌ی متنوع"},
+    {"species": "فیکوس بنجامین", "pot_size": "گلدان ۲۵", "height_cm": 80,  "count": 6,  "price": 890000,  "status": "موجود",     "notes": "حساس به جابه‌جایی"},
+    {"species": "مونسترا",       "pot_size": "گلدان ۳۰", "height_cm": 90,  "count": 2,  "price": 1850000, "status": "تمام شده",  "notes": ""}
+  ]
+}

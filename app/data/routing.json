@@ -1,0 +1,50 @@
+{
+  "_comment": [
+    "The router's vocabulary, as data. Every list here is the fix to a real",
+    "misroute found while prototyping — see docs/architecture.md and the tests.",
+    "",
+    "domain_words   Words that genuinely mean 'this is about plants'.",
+    "               «خرید» and «ارسال» are deliberately ABSENT. They are commerce",
+    "               words, not domain words; if they open the gate then every",
+    "               shopping question in the world gets a plant answer.",
+    "",
+    "product_nouns  Needed so an ambiguous word like «چند» can only mean 'stock'",
+    "               when the sentence is actually about a product.",
+    "",
+    "stock_strong   Unambiguous in this business. «قیمت» is safe to put here",
+    "               ONLY because the domain gate runs first — «قیمت دلار» never",
+    "               reaches the router at all.",
+    "",
+    "stock_weak     Words with a thousand other meanings in everyday Persian.",
+    "               «هر چند وقت آب بدهم؟» is a care question, not a price question.",
+    "",
+    "care_words     Their presence means the sentence is about how/why, which",
+    "               vetoes the weak stock words.",
+    "",
+    "reco_words     «کدام گیاه» and «چه گیاهی» are deliberately ABSENT: the",
+    "               sentence «کدام گیاه برای گربه سمی است؟» is a knowledge",
+    "               question and must be answered from a cited source, not by",
+    "               the scoring engine."
+  ],
+  "domain_words": [
+    "گیاه", "گلدان", "برگ", "ابیاری", "آبیاری", "آب", "نور", "خاک", "کود",
+    "گل", "ریشه", "قلمه", "سمی", "رطوبت", "افتاب", "آفتاب", "گلخانه",
+    "تصفیه هوا", "هرس", "افت", "آفت", "بذر", "تکثیر", "نگهداری", "پاجوش",
+    "زهکشی", "پرلیت", "کوکوپیت", "سرمازدگی", "برگ ریزش"
+  ],
+  "product_nouns": ["گیاه", "گلدان"],
+  "stock_strong": [
+    "موجود", "دارید", "رزرو", "سفارش", "بخرم", "بگیرم", "خرید", "بفرستید",
+    "قیمت", "چنده", "تخفیف", "فروش"
+  ],
+  "stock_weak": ["چند", "چقدر", "هست"],
+  "care_words": [
+    "نور", "آب", "آبیاری", "ابیاری", "خاک", "کود", "رطوبت", "هرس", "تکثیر",
+    "قلمه", "افت", "آفت", "سمی", "نگهداری", "برگ", "ریشه", "بذر", "زهکشی",
+    "تشنه", "زرد", "خشک"
+  ],
+  "reco_words": [
+    "پیشنهاد", "توصیه", "مناسب", "چی بخرم", "چی بگیرم", "معرفی کن",
+    "چی پیشنهاد", "بهتره"
+  ]
+}

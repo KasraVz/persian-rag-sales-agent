@@ -1,0 +1,22 @@
+# secrets
+.env
+
+# the local build brief: names a client engagement and quotes a bid figure,
+# neither of which belongs in a public repo. README.md and docs/architecture.md
+# carry everything a reader actually needs.
+PLAN.md
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# local data
+data/*.db
+data/uploads/*
+!data/uploads/.gitkeep
+
+# os
+.DS_Store

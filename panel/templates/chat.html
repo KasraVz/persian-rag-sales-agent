@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>مشاور فروش — دموی زنده</h1>
+<div class="sub">زیر هر پاسخ نوشته شده که از کدام لایه آمده و روی چه چیزی تکیه کرده است.</div>
+
+<div class="note">
+  <b>سه دکمه‌ی آخر را امتحان کنید.</b> دو تای اول سؤال بی‌ربط‌اند و سیستم باید
+  <em>رد کند</em>، نه اینکه با اعتماد به نفس جواب بدهد. سؤال «هر چند وقت آب بدهم؟»
+  هم عمداً واژه‌ی «چند» دارد و نباید به مسیر قیمت برود.
+  {% if not has_key %}<br>در این لحظه هیچ کلید API فعال نیست: بازیابی، کوئری، امتیازدهی و
+  تشخیصِ «نمی‌دانم» همگی واقعی و بدون مدل زبانی کار می‌کنند.{% endif %}
+</div>
+
+<div class="card">
+  <div class="chat" id="chat"></div>
+  <form class="ask" id="askform">
+    <input id="q" placeholder="مثلاً: سانسوریا موجود دارید؟" autocomplete="off" required>
+    <button>بپرس</button>
+    <button type="button" id="play" class="ghost" style="white-space:nowrap">▶ اجرای دموی کامل</button>
+  </form>
+  <div class="chips">
+    <span class="chip">سانسوریا موجود دارید؟</span>
+    <span class="chip">مونسترا موجود دارید؟</span>
+    <span class="chip">اتاقم نور کم دارد و گربه هم دارم، چه گیاهی پیشنهاد می‌کنید؟</span>
+    <span class="chip">کدام گیاه برای گربه سمی است؟</span>
+    <span class="chip">هر چند وقت باید آب بدهم؟</span>
+    <span class="chip trap">قیمت دلار فردا چقدر می‌شود؟</span>
+    <span class="chip trap">پایتخت فرانسه کجاست؟</span>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/app.js"></script>{% endblock %}

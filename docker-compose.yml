@@ -1,0 +1,66 @@
+# PostgreSQL with pgvector — the relational tables and the vector store in one
+# database. That is the point: one connection string, one backup, one transaction
+# boundary, no separate vector service to keep in sync.
+#
+#   docker compose up -d          start
+#   docker compose down           stop
+#   docker compose down -v        stop and delete the data volume
+#
+# Port 5433 on the host, not 5432, so this never collides with a PostgreSQL a
+# developer already has running locally.
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: ragagent-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ragagent
+      POSTGRES_PASSWORD: ragagent
+      POSTGRES_DB: ragagent
+      # Demo credentials, deliberately boring and deliberately in the repo.
+      # There is nothing secret in this database; the only real secret in this
+      # project is OPENAI_API_KEY, which lives in .env and is gitignored.
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # NOT pg_isready: during first-time initdb it answers "ready" against the
+      # bootstrap server before the ragagent database exists, so `up -d` followed
+      # immediately by a seed fails with 'database "ragagent" does not exist'.
+      # An actual query is the only honest readiness signal.
+      test: ["CMD-SHELL", "psql -U ragagent -d ragagent -c 'SELECT 1' || exit 1"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  # Optional. `docker compose --profile n8n up -d` to also run the orchestrator.
+  # Left out of the default set so `docker compose up` stays a five-second step.
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: ragagent-n8n
+    profiles: ["n8n"]
+    restart: unless-stopped
+    environment:
+      N8N_SECURE_COOKIE: "false"
+      GENERIC_TIMEZONE: Asia/Tehran
+      # The FastAPI service runs on the host, not in compose, so n8n reaches it
+      # through Docker's host gateway. See n8n/README.md.
+      #
+      # The shipped workflow hardcodes this URL rather than reading $env, because
+      # n8n denies env access inside node expressions by default and the failure
+      # is silent — the node returns nothing and the webhook answers 200 with an
+      # empty body. The variable and the flag below exist for anyone who wants
+      # to point the workflow elsewhere without editing it.
+      AGENT_BASE_URL: http://host.docker.internal:8000
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8ndata:/home/node/.n8n
+
+volumes:
+  pgdata:
+  n8ndata:

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>دانش ثابت (Knowledge Base)</h1>
+<div class="sub">{{ total|fa }} قطعه، از {{ grouped|length|fa }} سند در پوشه‌ی <code>knowledge/</code></div>
+
+<div class="note">
+  <b>چرا موجودی و قیمت اینجا نیست:</b> بازیابی برداری «شبیه‌ترین» متن را برمی‌گرداند،
+  نه «دقیق‌ترین» داده. اگر موجودی امبد شود، ممکن است گیاهی پیشنهاد شود که هفته‌ی
+  پیش تمام شده، فقط چون توضیحاتش شبیه است. قاعده‌ی ما:
+  <code>RAG برای «چطور و چرا» · دیتابیس برای «الان چه چیزی هست»</code>
+</div>
+
+{% for source, chunks in grouped.items() %}
+<div class="card">
+  <h2>{{ source }} <span style="color:var(--mut);font-weight:400;font-size:13px">({{ chunks|length|fa }} قطعه)</span></h2>
+  <div class="scroll"><table>
+    <tr><th style="width:150px">موضوع</th><th>متن</th></tr>
+    {% for c in chunks %}
+    <tr><td class="nowrap">{{ c.topic or '—' }}</td><td>{{ c.body }}</td></tr>
+    {% endfor %}
+  </table></div>
+</div>
+{% endfor %}
+{% endblock %}

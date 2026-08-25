@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>پنل موجودی</h1>
+<div class="sub">
+  موجود {{ summary['موجود']|fa }} · رزرو {{ summary['رزرو']|fa }} · تمام شده {{ summary['تمام شده']|fa }}
+</div>
+
+<div class="note">
+  <b>تغییر وضعیت، هیچ ایندکسی را دوباره نمی‌سازد.</b> این ردیف‌ها در Vector Store
+  نیستند؛ سؤال بعدیِ مشتری همین ردیف را می‌خواند. اگر موجودی امبد شده بود، هر
+  تغییر قیمت یعنی ایندکس دوباره.
+</div>
+
+<div class="card">
+  <h2>افزودن</h2>
+  <form method="post" action="/panel/add" enctype="multipart/form-data">
+    <div class="grid">
+      <div>
+        <label>گونه</label>
+        <input name="species" list="species-list" required placeholder="سانسوریا">
+        <datalist id="species-list">
+          {% for s in species_list %}<option value="{{ s }}">{% endfor %}
+        </datalist>
+      </div>
+      <div><label>اندازه‌ی گلدان</label><input name="pot_size" placeholder="گلدان ۲۰"></div>
+      <div><label>ارتفاع (سانتی‌متر)</label><input name="height_cm" inputmode="numeric" placeholder="۵۵"></div>
+      <div><label>تعداد</label><input name="count" inputmode="numeric" value="۱"></div>
+      <div><label>قیمت (تومان)</label><input name="price" inputmode="numeric" placeholder="۴۸۰۰۰۰"></div>
+      <div>
+        <label>وضعیت</label>
+        <select name="status">
+          <option>موجود</option><option>رزرو</option><option>تمام شده</option>
+        </select>
+      </div>
+      <div class="span2"><label>توضیحات</label><input name="notes"></div>
+      <div class="span2"><label>عکس</label><input type="file" name="photo" accept="image/*"></div>
+    </div>
+    <div style="margin-top:14px"><button>افزودن</button></div>
+  </form>
+</div>
+
+<div class="card">
+  <h2>موجودی فعلی</h2>
+  <div class="scroll"><table>
+    <tr>
+      <th>عکس</th><th>گونه</th><th>گلدان</th><th>ارتفاع</th><th>تعداد</th>
+      <th>قیمت</th><th>وضعیت</th><th>توضیحات</th><th></th>
+    </tr>
+    {% for p in plants %}
+    <tr>
+      <td>{% if p.photo %}<img class="thumb" src="{{ p.photo }}" alt="{{ p.species }}">{% else %}—{% endif %}</td>
+      <td class="nowrap">{{ p.species }}</td>
+      <td class="nowrap">{{ p.pot_size or '—' }}</td>
+      <td class="nowrap">{{ (p.height_cm|fa ~ ' cm') if p.height_cm else '—' }}</td>
+      <td>{{ p.count|fa }}</td>
+      <td class="nowrap">{{ p.price|toman }}</td>
+      <td><span class="badge {{ {'موجود':'b-ok','رزرو':'b-rs','تمام شده':'b-gn'}[p.status] }}">{{ p.status }}</span></td>
+      <td style="color:var(--mut)">{{ p.notes or '—' }}</td>
+      <td>
+        <div class="row-actions">
+          {% for s in ['موجود', 'رزرو', 'تمام شده'] if s != p.status %}
+          <form method="post" action="/panel/{{ p.id }}/status">
+            <input type="hidden" name="status" value="{{ s }}">
+            <button class="ghost" type="submit">{{ s }}</button>
+          </form>
+          {% endfor %}
+          <form method="post" action="/panel/{{ p.id }}/delete"
+                onsubmit="return confirm('حذف {{ p.species }}؟')">
+            <button class="danger" type="submit">حذف</button>
+          </form>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="9" style="padding-top:0">
+        <details class="editor">
+          <summary>ویرایش {{ p.species }}</summary>
+          <form method="post" action="/panel/{{ p.id }}/edit" enctype="multipart/form-data">
+            <div class="grid">
+              <div><label>گونه</label><input name="species" value="{{ p.species }}" required></div>
+              <div><label>گلدان</label><input name="pot_size" value="{{ p.pot_size or '' }}"></div>
+              <div><label>ارتفاع</label><input name="height_cm" value="{{ p.height_cm or '' }}"></div>
+              <div><label>تعداد</label><input name="count" value="{{ p.count }}"></div>
+              <div><label>قیمت</label><input name="price" value="{{ p.price or '' }}"></div>
+              <div><label>وضعیت</label><select name="status">
+                {% for s in ['موجود', 'رزرو', 'تمام شده'] %}
+                <option {{ 'selected' if s == p.status }}>{{ s }}</option>{% endfor %}
+              </select></div>
+              <div class="span2"><label>توضیحات</label><input name="notes" value="{{ p.notes or '' }}"></div>
+              <div class="span2"><label>جایگزینی عکس</label><input type="file" name="photo" accept="image/*"></div>
+            </div>
+            <div style="margin-top:12px"><button>ذخیره</button></div>
+          </form>
+        </details>
+      </td>
+    </tr>
+    {% endfor %}
+  </table></div>
+</div>
+{% endblock %}

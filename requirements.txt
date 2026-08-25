@@ -1,0 +1,27 @@
+# Runtime dependencies.
+#
+# Lower bounds, not exact pins, on purpose: the brief says a stranger should be
+# able to clone this and run it in five minutes, on whatever Python they have.
+# Exact pins fail that test the moment a version lacks a wheel for their
+# interpreter — which is exactly what happened here on Python 3.14, where
+# pinning pydantic 2.11 sent pip off to compile Rust for ten minutes.
+#
+# For a byte-identical environment use requirements.lock.txt instead.
+#
+# Deliberately absent: scikit-learn (the TF-IDF fallback is stdlib — see
+# app/retrieval.py) and the openai SDK (the LLM is two plain HTTP calls in
+# app/language.py, so any OpenAI-compatible endpoint works unchanged).
+
+fastapi>=0.118
+uvicorn[standard]>=0.37
+SQLAlchemy>=2.0.43
+Jinja2>=3.1.6
+pydantic>=2.12
+python-multipart>=0.0.20
+python-dotenv>=1.1
+httpx>=0.28
+
+# PostgreSQL + pgvector. Optional at runtime: without a reachable server the app
+# falls back to SQLite and says so.
+psycopg[binary]>=3.2.10
+pgvector>=0.4.1

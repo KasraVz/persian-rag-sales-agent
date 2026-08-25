@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>گزارش پاسخ‌ها</h1>
+<div class="sub">هر پاسخ با مسیر و تکیه‌گاهش ثبت می‌شود. اگر روزی جوابی اشتباه بود، معلوم است از کجا آمده.</div>
+
+{% if not rows %}
+<div class="card" style="color:var(--mut)">هنوز سؤالی پرسیده نشده. به <a href="/">صفحه‌ی گفت‌وگو</a> بروید.</div>
+{% else %}
+<div class="card"><div class="scroll"><table>
+  <tr><th>ساعت</th><th>سؤال</th><th>مسیر</th><th>شباهت</th><th>بازیاب</th><th>بیان</th><th>زمان</th><th>تکیه بر</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td class="nowrap">{{ r.created_at.strftime('%H:%M') }}</td>
+    <td>{{ r.question }}</td>
+    <td class="nowrap">{{ labels.get(r.route, r.route) }}</td>
+    <td class="nowrap">{{ r.top_score or '—' }}</td>
+    <td class="nowrap">{{ r.retriever or '—' }}</td>
+    <td class="nowrap">{{ r.phrased_by or '—' }}</td>
+    <td class="nowrap">{{ (r.latency_ms|fa ~ 'ms') if r.latency_ms is not none else '—' }}</td>
+    <td style="color:var(--mut)">{{ r.grounding }}</td>
+  </tr>
+  {% endfor %}
+</table></div></div>
+{% endif %}
+{% endblock %}

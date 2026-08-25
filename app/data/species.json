@@ -1,0 +1,50 @@
+{
+  "_comment": [
+    "The recommendation engine's entire brain, as data rather than code.",
+    "Attributes are 1-5. Higher is always 'more of the thing the name says':",
+    "  low_light  tolerance of a dim room",
+    "  drought    tolerance of a forgetful owner",
+    "  pet_safe   5 = not toxic to cats and dogs, 1 = toxic",
+    "  air        air-purifying reputation",
+    "  small      suits a small space / a desk",
+    "  novice     forgiving of a first-time owner",
+    "Weights are applied only when the customer actually expressed that need.",
+    "A shop owner can retune this file without touching a line of Python and",
+    "without touching a prompt — which is the whole reason this is not an LLM."
+  ],
+  "weights": {
+    "low_light": 3.0,
+    "drought": 2.5,
+    "pet_safe": 3.5,
+    "air": 1.5,
+    "small": 1.5,
+    "novice": 2.0
+  },
+  "species": {
+    "سانسوریا":      {"low_light": 5, "drought": 5, "pet_safe": 1, "air": 5, "small": 3, "novice": 5},
+    "پتوس":          {"low_light": 5, "drought": 4, "pet_safe": 1, "air": 4, "small": 4, "novice": 5},
+    "زامیفولیا":     {"low_light": 5, "drought": 5, "pet_safe": 1, "air": 3, "small": 3, "novice": 5},
+    "اسپاتی‌فیلوم":  {"low_light": 4, "drought": 2, "pet_safe": 1, "air": 5, "small": 3, "novice": 3},
+    "کالاتیا":       {"low_light": 4, "drought": 2, "pet_safe": 5, "air": 3, "small": 4, "novice": 1},
+    "نخل آرکا":      {"low_light": 2, "drought": 2, "pet_safe": 5, "air": 4, "small": 1, "novice": 3},
+    "فیکوس بنجامین": {"low_light": 2, "drought": 3, "pet_safe": 1, "air": 3, "small": 1, "novice": 2},
+    "کاکتوس":        {"low_light": 1, "drought": 5, "pet_safe": 3, "air": 1, "small": 5, "novice": 5},
+    "گیاه عنکبوتی":  {"low_light": 3, "drought": 4, "pet_safe": 5, "air": 4, "small": 4, "novice": 5},
+    "مونسترا":       {"low_light": 3, "drought": 3, "pet_safe": 1, "air": 3, "small": 1, "novice": 4}
+  },
+  "criteria": {
+    "_comment": "Customer need -> which species attribute it weights, and the phrases that signal it.",
+    "low_light":   {"attribute": "low_light", "label": "نور کم اتاق",
+                    "phrases": ["نور کم", "کم نور", "بدون نور", "افتاب نمیخوره", "آفتاب نمی", "شمالی", "تاریک", "نور نداره", "نور ندارد"]},
+    "forgetful":   {"attribute": "drought", "label": "آبیاری نامنظم",
+                    "phrases": ["یادم میره", "یادم می رود", "فراموش", "وقت ندارم", "کم اب", "کم آب", "سفر", "دیر به دیر", "بی حوصله"]},
+    "pets":        {"attribute": "pet_safe", "label": "حیوان خانگی",
+                    "phrases": ["گربه", "سگ", "حیوان خانگی", "پت", "توله"]},
+    "air":         {"attribute": "air", "label": "تصفیه‌ی هوا",
+                    "phrases": ["تصفیه", "هوا", "الودگی", "آلودگی", "نفس"]},
+    "small_space": {"attribute": "small", "label": "فضای کوچک",
+                    "phrases": ["کوچک", "جای کم", "میز", "اپارتمان کوچک", "آپارتمان کوچک", "فضای کم", "کنسول"]},
+    "novice":      {"attribute": "novice", "label": "تجربه‌ی کم",
+                    "phrases": ["مبتدی", "بار اول", "تجربه ندارم", "تازه کار", "بلد نیستم", "اولین گیاه"]}
+  }
+}

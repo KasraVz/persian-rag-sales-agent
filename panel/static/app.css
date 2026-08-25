@@ -1,0 +1,137 @@
+/* Persian RTL, mobile-first. No framework, no build step — a shop owner opens
+   this on a phone and it works. Vazirmatn with a real fallback stack, because
+   the demo has to look right offline too. */
+:root {
+  --bg: #f5f7f6;
+  --card: #ffffff;
+  --line: #e2e8e5;
+  --txt: #16211c;
+  --mut: #6b7a72;
+  --acc: #1f7a5a;
+  --acc-soft: #e8f5ef;
+  --warn: #b45309;
+  --warn-soft: #fef6e7;
+  --danger: #b91c1c;
+  --radius: 11px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1512; --card: #161e1a; --line: #26332c; --txt: #e6efea;
+    --mut: #93a49b; --acc: #3fa87f; --acc-soft: #163024;
+    --warn: #e0a33c; --warn-soft: #2b2314; --danger: #f87171;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Vazirmatn, "Segoe UI", Tahoma, system-ui, sans-serif;
+  background: var(--bg); color: var(--txt); line-height: 1.85;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--acc); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+header { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+header .wrap { display: flex; align-items: center; gap: 14px; min-height: 60px; flex-wrap: wrap; padding-block: 8px; }
+.brand { font-weight: 700; font-size: 16px; white-space: nowrap; }
+.brand span { color: var(--acc); font-weight: 500; }
+nav { display: flex; gap: 3px; margin-inline-start: auto; flex-wrap: wrap; }
+nav a { padding: 6px 12px; border-radius: 8px; text-decoration: none; color: var(--mut); font-size: 14px; }
+nav a:hover { background: var(--bg); }
+nav a.on { background: var(--acc); color: #fff; }
+
+main { padding: 24px 0 64px; }
+h1 { font-size: 20px; margin-bottom: 6px; }
+h2 { font-size: 16px; margin: 22px 0 10px; }
+.sub { color: var(--mut); font-size: 13.5px; margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
+.note { font-size: 13px; color: var(--mut); background: var(--warn-soft); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 12px 15px; margin-bottom: 18px; }
+.note b { color: var(--txt); }
+code { background: var(--bg); padding: 1px 6px; border-radius: 4px; font-size: 12.5px;
+       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr; display: inline-block; }
+
+/* status strip */
+.strip { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; font-size: 12.5px; }
+.pill { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; color: var(--mut); }
+.pill b { color: var(--txt); font-weight: 500; }
+.pill.warn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+
+/* tables */
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: middle; }
+th { color: var(--mut); font-weight: 500; font-size: 12.5px; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.nowrap { white-space: nowrap; }
+.thumb { width: 42px; height: 42px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+
+.badge { font-size: 11.5px; padding: 2px 9px; border-radius: 20px; border: 1px solid var(--line); white-space: nowrap; }
+.b-ok { background: var(--acc-soft); color: var(--acc); }
+.b-rs { background: var(--warn-soft); color: var(--warn); }
+.b-gn { background: var(--bg); color: var(--mut); }
+
+/* forms */
+input, select, textarea, button { font-family: inherit; font-size: 13.5px; }
+input, select, textarea {
+  padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; width: 100%;
+  background: var(--card); color: var(--txt);
+}
+input[type="file"] { padding: 6px; }
+label { font-size: 12.5px; color: var(--mut); display: block; margin-bottom: 4px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.grid .span2 { grid-column: span 2; }
+button {
+  background: var(--acc); color: #fff; border: 0; border-radius: 8px;
+  padding: 9px 18px; cursor: pointer;
+}
+button.ghost { background: transparent; color: var(--mut); border: 1px solid var(--line); padding: 5px 10px; font-size: 12.5px; }
+button.ghost:hover { color: var(--txt); }
+button.danger { background: transparent; color: var(--danger); border: 1px solid var(--line); padding: 5px 10px; font-size: 12.5px; }
+.row-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+details.editor summary { cursor: pointer; color: var(--mut); font-size: 12.5px; list-style: none; }
+details.editor summary::-webkit-details-marker { display: none; }
+details.editor[open] summary { color: var(--txt); margin-bottom: 10px; }
+
+/* chat */
+/* A fixed-height scrolling box, like any chat window. Letting the page grow
+   without bound pushes the input off screen after a few exchanges, and makes the
+   transcript impossible to capture as one image. */
+.chat {
+  height: 60vh; min-height: 300px; max-height: 620px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;
+  padding-inline-end: 4px; scroll-behavior: smooth;
+}
+.chat:empty::before {
+  content: 'سؤالتان را بنویسید، یا دموی کامل را اجرا کنید.';
+  color: var(--mut); font-size: 13px; margin: auto;
+}
+.msg { max-width: 84%; padding: 10px 14px; border-radius: 12px; white-space: pre-wrap;
+       font-size: 14px; overflow-wrap: anywhere; }
+.me { align-self: flex-start; background: var(--acc-soft); }
+.ai { align-self: flex-end; background: var(--bg); border: 1px solid var(--line); }
+.trace { align-self: flex-end; max-width: 84%; font-size: 11.5px; color: var(--mut);
+         border-inline-end: 3px solid var(--warn); padding: 4px 10px; background: var(--warn-soft);
+         border-radius: 6px; }
+.trace b { color: var(--txt); font-weight: 500; }
+.ask { display: flex; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chip { font-size: 12.5px; border: 1px solid var(--line); background: var(--card); border-radius: 20px;
+        padding: 5px 12px; cursor: pointer; color: var(--mut); }
+.chip:hover { color: var(--txt); border-color: var(--acc); }
+.chip.trap { border-style: dashed; border-color: var(--warn); color: var(--warn); }
+.typing { align-self: flex-end; color: var(--mut); font-size: 13px; }
+
+/* why page */
+.layers { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+.layer { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; background: var(--card); }
+.layer h3 { font-size: 14px; margin-bottom: 6px; }
+.layer .mech { font-size: 12px; color: var(--acc); margin-bottom: 8px; }
+.layer p { font-size: 12.5px; color: var(--mut); }
+
+@media (max-width: 780px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .grid .span2 { grid-column: span 2; }
+  .layers { grid-template-columns: 1fr; }
+  .msg, .trace { max-width: 95%; }
+  nav { width: 100%; margin-inline-start: 0; }
+}
